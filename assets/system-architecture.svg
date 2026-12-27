@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="540" viewBox="0 0 1280 540" role="img" aria-labelledby="t d">
+<title id="t">Closed-loop FPGA system architecture</title><desc id="d">Camera to vision processing and controller to driver and beam mechanism; visual feedback, encoder feedback, HDMI display and UART host computer.</desc>
+<defs>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#98c4d6" stroke-opacity=".06"/></pattern>
+<marker id="mint" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#65ebba"/></marker>
+<marker id="amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#f4c472"/></marker>
+<marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#78bff0"/></marker>
+</defs>
+<rect x="1" y="1" width="1278" height="538" rx="17" fill="#0d1825" stroke="#344c5b"/><rect x="15" y="15" width="1250" height="510" rx="12" fill="url(#grid)"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="30" y="38" fill="#f4f8fb" font-size="22" font-weight="bold">SYSTEM ARCHITECTURE</text>
+<g font-size="13"><path d="M805 30H825" stroke="#65ebba" stroke-width="3"/><text x="833" y="35" fill="#c3dbc9">Control / image</text><path d="M966 30H986" stroke="#f4c472" stroke-width="3"/><text x="994" y="35" fill="#f4c472">Feedback</text><path d="M1108 30H1128" stroke="#78bff0" stroke-width="3"/><text x="1136" y="35" fill="#afd8f6">Display / debug</text></g>
+<rect x="237" y="106" width="580" height="299" rx="14" fill="#142f3a" stroke="#65ebba" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="257" y="134" font-size="16" fill="#9cf9da" font-weight="bold">PH1P35 FPGA</text><text x="797" y="134" text-anchor="end" font-size="12" fill="#a6bfc9">PARALLEL LOGIC</text>
+<g fill="#172b3c" stroke="#527084" stroke-width="1.5">
+<rect x="27" y="165" width="174" height="101" rx="9"/>
+<rect x="261" y="165" width="220" height="101" rx="9"/>
+<rect x="565" y="165" width="228" height="101" rx="9"/>
+<rect x="855" y="165" width="166" height="101" rx="9"/>
+<rect x="1069" y="165" width="180" height="101" rx="9"/>
+<rect x="261" y="322" width="220" height="60" rx="9"/>
+<rect x="565" y="322" width="228" height="60" rx="9"/>
+<rect x="261" y="454" width="220" height="53" rx="9"/>
+<rect x="565" y="454" width="228" height="53" rx="9"/>
+</g>
+<g fill="#eef6fb" font-size="20" font-weight="bold" text-anchor="middle">
+<text x="114" y="202">Camera</text><text x="371" y="202">Vision pipeline</text><text x="679" y="202">Motion control</text><text x="938" y="202">D36A driver</text><text x="1159" y="202">Ball &amp; beam</text>
+<text x="371" y="348" font-size="17">HDMI output</text><text x="679" y="348" font-size="17">UART interface</text><text x="371" y="487" font-size="18">Display</text><text x="679" y="487" font-size="18">Host computer</text></g>
+<g fill="#a6bac9" font-size="14" text-anchor="middle">
+<text x="114" y="229">Image acquisition</text><text x="371" y="228">ROI / color detection</text><text x="371" y="247">Centroid / bounding box</text><text x="679" y="228">Zone-based adjustment</text><text x="679" y="247">Braking / protection</text><text x="938" y="229">Stepper actuation</text><text x="1159" y="229">Single-axis motion</text>
+<text x="371" y="368">Images + overlay</text><text x="679" y="368">Config + telemetry</text>
+</g>
+<g fill="none" stroke="#65ebba" stroke-width="3" marker-end="url(#mint)">
+<path d="M201 215H257"/><path d="M481 215H561"/><path d="M793 215H851"/><path d="M1021 215H1065"/>
+</g>
+<g fill="#9cf9da" font-size="12" text-anchor="middle"><text x="219" y="153">Video</text><text x="523" y="202">Position</text><text x="825" y="153">STEP / DIR / EN</text></g>
+<g fill="none" stroke="#f4c472" stroke-width="2.5" marker-end="url(#amber)" stroke-linejoin="round">
+<path d="M1159 165V77H114V161"/>
+<path d="M1159 266V289H752V270"/>
+</g>
+<rect x="527" y="63" width="226" height="27" rx="5" fill="#0d1825"/><text x="640" y="81" text-anchor="middle" fill="#f4c472" font-size="14">Visual feedback: ball position</text>
+<rect x="937" y="276" width="192" height="26" rx="5" fill="#0d1825"/><text x="1033" y="293" text-anchor="middle" fill="#f4c472" font-size="13">Motor A/B encoder</text>
+<g stroke="#78bff0" stroke-width="2.5" fill="none" marker-end="url(#blue)" stroke-linejoin="round">
+<path d="M371 266V318"/><path d="M605 266V288H473V318"/><path d="M371 382V450"/>
+</g>
+<g stroke="#78bff0" stroke-width="2.5" fill="none" marker-start="url(#blue)" marker-end="url(#blue)">
+<path d="M659 270V318"/><path d="M679 386V450"/>
+</g>
+<text x="400" y="430" font-size="13" fill="#afd8f6">HDMI</text><text x="704" y="430" font-size="13" fill="#afd8f6">UART</text>
+
+<text x="30" y="517" fill="#8faab9" font-size="12">Functional block diagram • not a pin-level wiring schematic</text>
+</g>
+</svg>

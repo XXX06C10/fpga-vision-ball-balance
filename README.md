@@ -1,83 +1,128 @@
-<p align="center"><img src="assets/hero.svg" alt="FPGA视觉球杆平衡：让FPGA看见小球，让反馈带来平衡" width="100%"></p>
+<div align="center">
 
-<h1 align="center">FPGA 视觉球杆平衡闭环控制</h1>
-<p align="center">摄像头看位置，FPGA 做判断，电机调姿态，屏幕看状态。</p>
-<p align="center"><b>安路 PH1P35</b> · <b>单轴视觉闭环</b> · <b>HDMI 多模式显示</b> · <b>上位机在线调试</b></p>
-<p align="center"><a href="#我们做了什么">作品功能</a> · <a href="#作品实景与界面">实景与界面</a> · <a href="#如何演示">演示流程</a> · <a href="docs/GETTING_STARTED.md">工程入口</a> · <a href="docs/VALIDATION.md">验证记录</a></p>
+<img src="assets/hero.svg" width="100%" alt="FPGA Vision Ball Balance — National Third Prize, FPGA track">
 
-## 作品简介
+# FPGA 视觉球杆平衡闭环控制
 
-我们围绕球杆平衡任务，构建了集**视觉感知、闭环控制、实时显示与在线调试**于一体的 FPGA 系统。摄像头捕捉小球位置，FPGA 结合运动趋势与编码器反馈驱动机构调整姿态；HDMI 和上位机同步呈现图像、坐标与控制状态，让感知、决策、执行和观察形成完整链路。
+**2026 全国大学生嵌入式芯片与系统设计竞赛 · FPGA 赛道 · 国家级三等奖**
 
-**看见小球 → 判断运动趋势 → 调整球杆 → 反馈修正**，在单轴球杆平台上完成视觉与运动控制的协同设计。
+基于安路 PH1P35 的单轴视觉闭环控制系统。<br>
+从摄像头采集、目标定位到电机执行、编码器反馈，<br>
+在同一 FPGA 中实现实时感知、运动控制与可视化调试。
 
-## 我们做了什么
+[项目实景](#项目实景) · [系统架构](#系统架构) · [技术实现](#技术实现) · [工程验证](#工程验证) · [快速上手](#快速上手)
 
-| 能力 | 在作品中能看到什么 |
-|---|---|
-| **看见小球** | 摄像头图像中的颜色目标检测、球心与外框输出，支持设置识别区域。 |
-| **让反馈参与控制** | 球位置和电机编码器共同参与闭环；结合运动趋势进行分区调节与提前制动。 |
-| **把过程展示出来** | HDMI 显示图像、检测标记和状态；包含原图、灰度、二值、边缘等六种显示模式。 |
-| **让调试更直观** | 上位机设置曝光、增益、ROI 与控制参数，查看遥测和日志。 |
-| **考虑异常与停止** | 实现启停、限位、视觉失效处理及执行预算等保护逻辑。 |
+</div>
 
-### 三个作品特点
+## 项目实景
 
-- **视觉与执行在同一 FPGA 中协同**：图像处理、显示与控制分工运行，PC 负责配置和观察。
-- **不只看“离中心多远”**：结合位置与运动趋势，采用分区控制、提前制动和静止保持策略。
-- **控制过程可以被看见**：从检测画面到遥测面板，便于展示问题、调试过程和系统状态。
+<img src="assets/platform.png" alt="真实实验平台：球杆机构、摄像头、FPGA 开发板和显示屏" width="100%">
 
-## 作品实景与界面
+*实验平台实拍：摄像头获取小球位置，电机调节球杆倾角，显示端呈现识别画面与系统状态。*
 
-<img src="assets/platform.png" alt="球杆机构、开发板、相机与显示屏实景" width="100%">
+| 核心器件 | 控制范围 | 图像显示 | 工程验证 |
+| :---: | :---: | :---: | :---: |
+| **PH1P35** | **单轴闭环** | **6 种模式** | **23 项回归通过** |
+| 安路 FPGA | 一维球杆 | HDMI 多模式 | [历史仿真记录](docs/VALIDATION.md) |
 
-*作品平台：摄像头、FPGA 开发板、球杆执行机构与显示终端。*
+## 系统架构
 
-| 图像显示 | 视觉检测 |
-|:---:|:---:|
-| <img src="assets/display-original.png" alt="视频显示实拍" width="440"> | <img src="assets/display-mask.png" alt="颜色目标显示实拍" width="440"> |
-| 摄像头画面与现场显示 | 目标掩码与位置标记 |
-| <img src="assets/display-binary.png" alt="二值化显示实拍" width="440"> | <img src="assets/display-edges.png" alt="边缘显示实拍" width="440"> |
-| 二值化显示 | 边缘显示 |
+<img src="assets/system-architecture.svg" alt="系统框图：摄像头输入 FPGA 视觉处理及闭环控制，经步进电机驱动球杆，球位置和 A/B 编码器反馈；HDMI 显示及 UART 上位机配置遥测" width="100%">
 
-<img src="assets/panel-telemetry.png" alt="上位机参数配置与遥测界面" width="100%">
+系统中的两条反馈路径相互配合：
 
-*可视化上位机：在线配置参数，观察遥测曲线，记录调试过程。*
+- **视觉反馈：** 球的位置及运动趋势 → 控制策略 → 球杆姿态变化 → 摄像头重新观测。
+- **执行反馈：** 电机 A/B 编码器 → FPGA 运动控制，反馈执行状态。
+- **调试通道：** HDMI 输出图像与状态；上位机通过 UART 配置参数并读取遥测。
 
-## 如何演示
+## 技术实现
 
-1. **先看画面**：打开相机与 HDMI 显示，确认识别区域和小球标记。
-2. **再设中心**：K1 使能，在满足有效识别等条件时通过 K3 记录参考中心。
-3. **启动控制**：K2 启动或停止，观察小球位置、球杆动作和遥测变化。
-4. **展示反馈与保护**：在受控条件下检查重新识别和停止行为；K4 停止并释放控制使能，同时会切换显示模式。
+| 模块 | 实现内容 |
+| --- | --- |
+| 视觉感知 | 颜色目标识别、球心与外框提取、ROI 配置 |
+| 运动控制 | 根据位置与运动趋势分区调节，结合提前制动及静止保持 |
+| 电机执行 | STEP / DIR / EN 控制、D36A 驱动器、A/B 编码器反馈 |
+| 图像输出 | HDMI 图像与状态叠加，支持原图、灰度、二值、边缘等六种显示模式 |
+| 上位机 | 在线调整曝光、增益、识别区域与控制参数，查看遥测及日志 |
+| 保护逻辑 | 启停控制、限位、识别失效处理和执行预算约束 |
 
-## 工程成果
+### 从画面到坐标
 
-| 成果 | 内容 |
-|---|---|
-| 系统集成 | 将视觉识别、单轴闭环、多模式显示与上位机调试整合为完整 FPGA 工程。 |
-| 工程验证 | 23 项电机回归测试通过，完成 TD 布局布线与时序检查。 |
-| 工程交付 | 提供 RTL、IP、引脚与时序约束、仿真源码、上位机及配套 bit，便于继续开发与展示。 |
+<table>
+<tr>
+<td width="50%"><img src="assets/display-original.png" alt="摄像头原始图像实拍" width="100%"><br><b>原始画面与状态</b><br>观察小球和现场机构</td>
+<td width="50%"><img src="assets/display-mask.png" alt="颜色目标掩码实拍" width="100%"><br><b>目标定位</b><br>掩码、外框与位置标记</td>
+</tr>
+<tr>
+<td><img src="assets/display-binary.png" alt="二值化图像实拍" width="100%"><br><b>二值化处理</b><br>区分明暗与结构</td>
+<td><img src="assets/display-edges.png" alt="边缘检测图像实拍" width="100%"><br><b>边缘处理</b><br>观察图像轮廓</td>
+</tr>
+</table>
 
-## 从哪里开始看？
+### 从调参到反馈
 
-| 你想了解 | 入口 |
-|---|---|
-| 用网页浏览作品 | [展示页](site/index.html)：下载仓库后直接打开，无需安装依赖。 |
-| 打开 FPGA 工程 | [工程使用说明](docs/GETTING_STARTED.md) · [TD 工程](project/td_project/vision_follow_20261022.al) |
-| 查看硬件接线 | [接线说明](docs/WIRING.md) |
-| 查看完整源码 | [project/](project/)：RTL、IP、约束、仿真和上位机。 |
-| 核实版本和结果 | [验证记录](docs/VALIDATION.md) · [原始核验清单](project/motor_precise6_verification.json) |
+<img src="assets/panel-telemetry.png" alt="上位机遥测面板实拍" width="100%">
+
+*通过上位机观察控制状态、位置变化和遥测曲线，配合参数配置定位硬件及算法问题。*
 
 <details>
-<summary>工程目录</summary>
+<summary>展开查看参数配置界面</summary>
+<img src="assets/panel-settings.png" alt="上位机参数配置界面" width="100%">
+</details>
+
+## 工程验证
+
+以下为当前归档版本的已有记录，未在本次文档改造中重新测试。
+
+| 指标 | 记录结果 |
+| --- | ---: |
+| 电机回归测试 | **23 项通过** |
+| Setup timing slack | +0.031 ns |
+| Hold timing slack | +0.020 ns |
+| Slice 使用量 | 20,702 / 21,216 |
+| DSP 使用量 | 39 / 40 |
+| 构建输入核对 | 233 项一致 |
+
+[完整验证记录](docs/VALIDATION.md) · [实现核验清单](project/motor_precise6_verification.json) · [回归测试记录](project/motor_precise6_regression.json)
+
+> 本项目当前为一维单轴闭环系统。历史回归及布局布线结果不等同于完整实机验收；未对外宣称实测毫米精度、显示帧率或二维球板控制。
+
+## 快速上手
+
+**仅浏览作品？** 下载仓库后打开 [site/index.html](site/index.html)，无需安装前端依赖。
+
+**运行 FPGA 工程？** 先阅读 [工程使用说明](docs/GETTING_STARTED.md) 和 [硬件接线说明](docs/WIRING.md)，再打开 [TD 工程](project/td_project/vision_follow_20261022.al)。
+
+| 操作 | 演示内容 |
+| --- | --- |
+| 确认相机和 HDMI | 检查识别区域、小球外框与位置标记 |
+| K1 使能、K3 设置参考 | 满足识别等条件后记录目标中心 |
+| K2 启停控制 | 观察球杆动作、球位置与遥测 |
+| K4 停止及释放使能 | 在受控条件下检查停止行为，同时切换显示模式 |
+
+<details>
+<summary>工程目录与交付内容</summary>
 
 ```text
-assets/      作品图片与原创示意封面
+assets/      实机素材、界面截图与系统示意图
 site/        可离线打开的作品展示网页
-docs/        工程入口、接线、验证与素材说明
-project/     Logo + brake_precise6 + UART 修复工程
+docs/        工程入口、接线、验证与素材来源
+project/     RTL、IP、约束、仿真、上位机及 bit 文件
 ```
+
+当前工程归档：Logo + brake_precise6 + UART 修复。
+
+- [完整源码](project/)
+- [素材来源](docs/MEDIA.md)
 
 </details>
 
+## 团队项目与个人方向
+
+本仓用于展示团队竞赛作品及工程交付。仓库维护者 **[XXX06C10](https://github.com/XXX06C10)** 的项目实践方向包括 FPGA 视觉处理、运动控制、软硬件联调与系统集成。
+
+---
+<div align="center">
+<b>FPGA · Embedded Systems · Hardware &amp; Control</b><br>
+<a href="https://github.com/XXX06C10">返回个人主页</a>
+</div>

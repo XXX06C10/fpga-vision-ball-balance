@@ -1,10 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="600" viewBox="0 0 1440 600">
-<defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity=".045"/></pattern><linearGradient id="b"><stop stop-color="#101f34"/><stop offset="1" stop-color="#183c47"/></linearGradient></defs>
-<rect width="1440" height="600" rx="24" fill="url(#b)"/><rect width="1440" height="600" fill="url(#g)"/>
-<g font-family="Arial,Microsoft YaHei,sans-serif"><text x="70" y="88" fill="#b7e85a" font-size="21" letter-spacing="4">VISION · CONTROL · FPGA</text>
-<text x="70" y="207" fill="#fff" font-size="65" font-weight="700">让 FPGA 看见小球</text><text x="70" y="294" fill="#fff" font-size="65" font-weight="700">让反馈带来平衡</text>
-<text x="72" y="361" fill="#b8ccd6" font-size="26">视觉球杆平衡闭环控制系统</text>
-<rect x="70" y="422" width="184" height="44" rx="22" fill="#b7e85a"/><text x="162" y="451" text-anchor="middle" fill="#14273c" font-size="19">PH1P35MDG324</text>
-<text x="275" y="451" fill="#c0d0dc" font-size="20">视觉识别 / 分段制动 / 实时显示</text>
-<g transform="translate(1000 285)"><circle r="155" fill="none" stroke="#6cb9b9" stroke-opacity=".28"/><circle r="110" fill="none" stroke="#6cb9b9" stroke-dasharray="5 12" stroke-opacity=".5"/><path d="M-170 70 L170 25" stroke="#b6cfd8" stroke-width="13" stroke-linecap="round"/><path d="M0 55 L-42 134 L42 134 Z" fill="#253e51" stroke="#6d929e" stroke-width="2"/><circle cx="-55" cy="21" r="23" fill="#b7e85a"/><rect x="-94" y="-18" width="78" height="78" rx="6" fill="none" stroke="#53d6c5" stroke-width="2"/><path d="M-135 -40 C-60 -100 70 -100 120 -25" fill="none" stroke="#53d6c5" stroke-width="3"/><path d="M100 -36 L121 -25 L122 -48" fill="none" stroke="#53d6c5" stroke-width="3"/></g>
-<text x="1000" y="520" text-anchor="middle" fill="#87a2b0" font-size="16">闭环概念示意 · 非实测轨迹</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="460" viewBox="0 0 1280 460" role="img" aria-labelledby="title desc">
+<title id="title">FPGA Vision Ball Balance</title><desc id="desc">Dark technical cover with an illustrative ball-and-beam feedback mechanism, not measured data.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#09121e"/><stop offset="1" stop-color="#122a35"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#a5d7ef" stroke-opacity=".08"/></pattern>
+  <radialGradient id="glow"><stop stop-color="#61f2bf" stop-opacity=".17"/><stop offset="1" stop-color="#61f2bf" stop-opacity="0"/></radialGradient>
+  <linearGradient id="rail"><stop stop-color="#7594a6"/><stop offset=".5" stop-color="#edf6fa"/><stop offset="1" stop-color="#7594a6"/></linearGradient>
+  <linearGradient id="ball" x1="0" x2=".7" y1="0" y2="1"><stop stop-color="#e0fff0"/><stop offset=".3" stop-color="#6ef2c4"/><stop offset="1" stop-color="#169876"/></linearGradient>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#65ebba"/></marker>
+</defs>
+<rect x="1" y="1" width="1278" height="458" rx="22" fill="url(#bg)" stroke="#35505f"/>
+<rect x="18" y="18" width="1244" height="424" rx="12" fill="url(#grid)"/>
+<path d="M40 82V40H82M1198 40H1240V82M40 378V420H82M1198 420H1240V378" stroke="#65ebba" stroke-width="2" fill="none" opacity=".68"/>
+<g font-family="Arial,Helvetica,sans-serif">
+  <rect x="64" y="62" width="266" height="32" rx="16" fill="#123a37" stroke="#377862"/>
+  <circle cx="82" cy="78" r="4" fill="#65ebba"/>
+  <text x="96" y="83" fill="#9cf9da" font-size="15" font-weight="700" letter-spacing="1.4">FPGA ENGINEERING / 2026</text>
+  <text x="62" y="163" font-size="59" font-weight="700" fill="#f4f8fd" letter-spacing="-1.5">VISION</text>
+  <text x="62" y="226" font-size="59" font-weight="700" fill="#f4f8fd" letter-spacing="-1.5">BALL BALANCE</text>
+  <path d="M64 258H612" stroke="#38515e"/>
+  <text x="64" y="292" font-size="22" fill="#b8d0df">Real-time vision &amp; closed-loop control</text>
+  <text x="64" y="327" font-size="19" fill="#8eaab9">PH1P35  /  Verilog HDL  /  HDMI  /  UART</text>
+  <rect x="64" y="361" width="385" height="42" rx="7" fill="#65ebba"/>
+  <text x="256.5" y="388" font-size="17" font-weight="700" fill="#08251d" text-anchor="middle">NATIONAL THIRD PRIZE · FPGA TRACK</text>
+</g>
+<g transform="translate(694 42)" font-family="Arial,Helvetica,sans-serif">
+  <rect x="0" y="0" width="520" height="376" rx="19" fill="#0a1623" stroke="#38505f"/>
+  <rect x="1" y="1" width="518" height="374" rx="18" fill="url(#grid)"/>
+  <ellipse cx="260" cy="220" rx="250" ry="155" fill="url(#glow)"/>
+  <text x="22" y="32" fill="#9eb6c8" font-size="14" letter-spacing="1.2">CONCEPT SCHEMATIC</text>
+  <circle cx="474" cy="27" r="5" fill="#65ebba"/><circle cx="492" cy="27" r="5" fill="#355361"/>
+  <g transform="translate(260 96)">
+    <rect x="-40" y="-28" width="80" height="42" rx="6" fill="#233b4e" stroke="#7695a8" stroke-width="2"/>
+    <circle cy="-7" r="13" fill="#07141f" stroke="#65ebba" stroke-width="2"/><circle cy="-7" r="5" fill="#99e7ff"/>
+    <path d="M-24 14L-138 145M24 14L138 145" fill="none" stroke="#65ebba" stroke-dasharray="6 7" opacity=".55"/>
+    <text x="0" y="-38" text-anchor="middle" font-size="12" fill="#9cf9da">CAMERA</text>
+  </g>
+  <g>
+    <path d="M260 266L220 324H300Z" fill="#294351" stroke="#7996a4" stroke-width="2"/>
+    <path d="M192 328H328" stroke="#7895a5" stroke-width="4" stroke-linecap="round"/>
+    <path d="M68 280L452 232" stroke="#37515f" stroke-width="22" stroke-linecap="round"/>
+    <path d="M68 274L452 226" stroke="url(#rail)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M68 252H452" stroke="#63818d" stroke-dasharray="4 8" opacity=".6"/>
+    <circle cx="189" cy="234" r="21" fill="url(#ball)" stroke="#b0ffda" stroke-width="1.4"/>
+    <rect x="158" y="203" width="62" height="62" rx="4" stroke="#65ebba" stroke-width="2" stroke-dasharray="8 4" fill="none"/>
+    <path d="M220 213H244L257 200" fill="none" stroke="#65ebba"/>
+    <text x="262" y="198" font-size="12" fill="#b9f8e2">BALL POSITION</text>
+    <circle cx="260" cy="250" r="8" fill="#0b1725" stroke="#f6c66f" stroke-width="2"/>
+    <path d="M328 297C362 287 381 270 388 248" fill="none" stroke="#65ebba" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="365" y="315" font-size="12" fill="#9cf9da" text-anchor="middle">FEEDBACK</text>
+  </g>
+  <rect x="22" y="347" width="476" height="1" fill="#35505c"/>
+  <text x="22" y="364" font-size="12" fill="#90a9b7">ILLUSTRATION · NOT MEASURED DATA</text>
+</g></svg>
